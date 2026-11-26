@@ -1,6 +1,10 @@
 # Alternating Gaussian Chain Stability
 
+[![Research verification](https://github.com/bowen-rgb/alternating-gaussian-chain-stability-public/actions/workflows/verification.yml/badge.svg?branch=main)](https://github.com/bowen-rgb/alternating-gaussian-chain-stability-public/actions/workflows/verification.yml)
+
 **Research contributor:** [bowen-rgb](https://github.com/bowen-rgb). OpenAI ChatGPT and OpenAI Codex assisted with problem formulation, derivations, code, Lean formalization, computational checks and research exposition.
+
+This AI-assisted research has not yet undergone independent peer review.
 
 ## Research summary
 
@@ -38,3 +42,11 @@ For the plots, install requirements-paper.txt and run python -m src.manuscript_f
     python ../src/check_lean_audit.py audit-expected.txt axiom-audit.log
 
 [Lean coverage](verification/lean-coverage.md) lists the machine-checked four-site results and dispersion lemmas. The proof of infinite-chain nonlinear descent is analytical. The Arb calculations certify numerical constants and selected examples.
+
+## Citation
+
+Cite the fixed research snapshot using GitHub contributor identifier **bowen-rgb**:
+
+> bowen-rgb (research contributor). *Alternating Gaussian Chain Stability*. GitHub, commit 6b58a5c14086f2f6760d4dde25ed74fdea6ca190.
+
+[Archived Git version](https://github.com/bowen-rgb/alternating-gaussian-chain-stability-public/tree/6b58a5c14086f2f6760d4dde25ed74fdea6ca190)

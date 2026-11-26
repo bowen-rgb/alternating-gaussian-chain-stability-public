@@ -1,0 +1,52 @@
+name: Research verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python, SymPy, and Arb
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-verification.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m src.symbolic
+      - run: python -m src.verify_arb
+
+  lean:
+    name: Lean build and axiom audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+          build: true
+          test: false
+          lint: false
+          mk_all-check: false
+      - name: Check source and audit axioms
+        working-directory: lean
+        shell: bash
+        run: |
+          set -o pipefail
+          if grep -ERn '(^|[^[:alnum:]_])(sorry|admit|sorryAx|native_decide)([^[:alnum:]_]|$)|^[[:space:]]*(axiom|constant)[[:space:]]' --include='*.lean' GaussianChain GaussianChain.lean Audit.lean; then
+            exit 1
+          fi
+          lake env lean Audit.lean | tee axiom-audit.log
+          python ../src/check_lean_audit.py audit-expected.txt axiom-audit.log
